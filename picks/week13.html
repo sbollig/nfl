@@ -970,15 +970,27 @@ document.addEventListener("focusout", e => { const a = e.target.closest?.(".g");
   if (e.target.tagName === "INPUT") dirty.add(id);   // a typed score regrades the card; a pick change is already shown by the dropdown itself; a strip/menu button is not a regrade
   setTimeout(() => { for (const d of [...dirty]) renderCard(d); }, 150); });
 // ---- deck arrangement (Mack 2026-10-19): order + open state per device in localStorage; nodes are MOVED, never rebuilt ----
-// Slate order flips an hour before the Sunday night kickoff (Scott 10/19, "do it before the Sunday night game"): until then the slates run
-// in kickoff order; from then on they run in reverse so the Monday night game is on top, then Sunday night, and so on down to Thursday.
-// Each mode keeps its own saved arrangement on this device. No Sunday night slate → flips on Monday.
-const REV = (() => { const sn = GAMES.filter(g => /sunday night/i.test(g.win)).map(g => Date.parse(g.ko)); if (sn.length) return Date.now() >= Math.min(...sn) - 3600000;
-  return /^(Mon|Tue)/.test(new Date().toLocaleString("en-US", {timeZone: "America/Los_Angeles", weekday: "short"})); })();
-const DECK_KEY = () => KEY.replace("-cache", "-deck") + (REV ? "-rev" : "");
+// Slate order, three steps (Scott 10/19 "do it before the Sunday night game"; Monday night step Scott 2026-12-07 "put Monday night at the
+// top of the stack once the Sunday Night games are over"): kickoff order until an hour before the Sunday night kickoff; then Sunday night on
+// top (the rest reversed beneath it); once every Sunday night game is final (typed/posted final or ESPN "post"), or once Sunday is over in
+// Pacific time, Monday night on top (full reverse). Each mode keeps its own saved arrangement on this device. No Sunday night slate → Monday.
+const SN = GAMES.filter(g => /sunday night/i.test(g.win));
+const ptDay = () => new Date().toLocaleString("en-US", {timeZone: "America/Los_Angeles", weekday: "short"});
+function slateMode(){
+  if (!SN.length) return /^(Mon|Tue)/.test(ptDay()) ? "rev" : "";
+  const ko = Math.min(...SN.map(g => Date.parse(g.ko)));
+  if (SN.every(g => { const li = leadInfo(g); return li && li.final; }) || (Date.now() > ko && ptDay() !== "Sun")) return "rev";
+  return Date.now() >= ko - 3600000 ? "snf" : "";
+}
+let MODE = slateMode();
+const DECK_KEY = () => KEY.replace("-cache", "-deck") + (MODE ? "-" + MODE : "");
+function checkMode(){   // the page stays open through Sunday night: when the mode moves on, re-stack under the new mode's saved order
+  const m = slateMode(); if (m === MODE) return; MODE = m; const open = deck.open; deck.order = []; deckLoad(); deck.open = open;
+  applyOrder(); normalizeDeck(); readOrder();
+}
 function deckLoad(){ try{ const d = JSON.parse(localStorage.getItem(DECK_KEY())||"{}"); if (Array.isArray(d.order)) deck.order = d.order.filter(x => typeof x === "string"); if (d.open && typeof d.open === "object") deck.open = d.open; }catch(e){ deck.order = []; deck.open = {}; } }
 function deckSave(){ try{ localStorage.setItem(DECK_KEY(), JSON.stringify({ order: deck.order, open: deck.open, v: 1 })); }catch(e){} }
-function defaultOrder(){ let wins = [...new Set(GAMES.map(g => g.win))]; if (REV) wins = wins.slice().reverse(); return ["week","last","mack", ...PEOPLE.map(p => "rec-" + p),"about", ...wins.flatMap(w => [slateId(w), ...GAMES.filter(g => g.win === w).map(g => g.id)])]; }
+function defaultOrder(){ let wins = [...new Set(GAMES.map(g => g.win))]; if (MODE) wins = wins.slice().reverse(); if (MODE === "snf") { const sn = wins.filter(w => /sunday night/i.test(w)); wins = [...sn, ...wins.filter(w => !sn.includes(w))]; } return ["week","last","mack", ...PEOPLE.map(p => "rec-" + p),"about", ...wins.flatMap(w => [slateId(w), ...GAMES.filter(g => g.win === w).map(g => g.id)])]; }
 function applyOrder(){   // saved order; unknown ids dropped, missing ids slotted after their default-order predecessor
   const def = defaultOrder(), known = new Set(def); let order = [...new Set(deck.order.filter(id => known.has(id)))];
   for (let i = 0; i < def.length; i++) { const id = def[i]; if (order.includes(id)) continue; const p = i ? order.indexOf(def[i-1]) : -1; order.splice(p + 1, 0, id); }
@@ -1114,7 +1126,7 @@ async function liveScores(){
       const S = state[g.id] || {}; if (num(S.as) === null || num(S.hs) === null) { const sa = $("#sa-" + g.id), sh = $("#sh-" + g.id); if (sa) sa.textContent = t.away.score; if (sh) sh.textContent = t.home.score; }
     }
     for (const w of new Set(GAMES.map(g => g.win))) { const el = $("#" + slateId(w)); if (el) { el.textContent = slateText(w); el.className = slateClass(w); } }
-    refreshStrips();
+    refreshStrips(); checkMode();
     ok = true;
   } catch (e) {}
   // a failed fetch retries in 30 s (was 5 min — a single bad first fetch left the page on dashes, Scott 10/11)
