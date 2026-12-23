@@ -36,3 +36,5 @@
   const go = () => { apply(document.body); new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 || n.nodeType === 3) apply(n.nodeType === 1 ? n : n.parentNode || document.body); }).observe(document.body, { childList: true, subtree: true }); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
 })();
+// Current-week nav + banner for old pages (2026-12-23): see weeknav.js.
+if (!window.__wkNav && document.currentScript) { window.__wkNav = 1; const _w = document.createElement("script"); _w.src = document.currentScript.src.replace(/[^\/]*$/, "") + "weeknav.js"; document.head.appendChild(_w); }

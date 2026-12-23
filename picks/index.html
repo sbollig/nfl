@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picks — current week</title>
+<noscript><meta http-equiv="refresh" content="0; url=week16.html"></noscript>
+<style>body{margin:0;padding:40px 20px;background:#0a46a8;color:#fff;font:600 18px/1.4 system-ui,sans-serif;text-align:center}a{color:#fff}</style>
+</head><body>
+<p>Opening the current board… <a id="go" href="week16.html">Week 16 board →</a></p>
+<script>
+(async () => {
+  let w = 16;
+  try { const n = parseInt((await (await fetch("../current-week.txt?t=" + Date.now(), {cache:"no-store"})).text()).trim(), 10); if (n) w = n; } catch (e) {}
+  location.replace("week" + w + ".html");
+})();
+</script>
+</body></html>
