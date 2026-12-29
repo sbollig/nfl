@@ -1,101 +1,101 @@
 {
- "week": 16,
+ "week": 17,
  "games": [
   {
    "id": "g01",
-   "away": "Texans",
-   "home": "Eagles",
-   "ko": "2026-12-25T01:15Z"
+   "away": "Ravens",
+   "home": "Bengals",
+   "ko": "2027-01-01T01:15Z"
   },
   {
    "id": "g02",
-   "away": "Packers",
-   "home": "Bears",
-   "ko": "2026-12-25T18:00Z"
+   "away": "Commanders",
+   "home": "Jaguars",
+   "ko": "2027-01-02T21:30Z"
   },
   {
    "id": "g03",
-   "away": "Bills",
-   "home": "Broncos",
-   "ko": "2026-12-25T21:30Z"
+   "away": "Chiefs",
+   "home": "Chargers",
+   "ko": "2027-01-03T01:00Z"
   },
   {
    "id": "g04",
-   "away": "Rams",
-   "home": "Seahawks",
-   "ko": "2026-12-26T01:15Z"
+   "away": "Saints",
+   "home": "Falcons",
+   "ko": "2027-01-03T18:00Z"
   },
   {
    "id": "g05",
-   "away": "Bengals",
-   "home": "Colts",
-   "ko": "2026-12-26T21:30Z"
+   "away": "Colts",
+   "home": "Browns",
+   "ko": "2027-01-03T18:00Z"
   },
   {
    "id": "g06",
-   "away": "Commanders",
-   "home": "Vikings",
-   "ko": "2026-12-27T01:00Z"
+   "away": "Giants",
+   "home": "Cowboys",
+   "ko": "2027-01-03T18:00Z"
   },
   {
    "id": "g07",
-   "away": "Buccaneers",
-   "home": "Falcons",
-   "ko": "2026-12-27T18:00Z"
+   "away": "Steelers",
+   "home": "Titans",
+   "ko": "2027-01-03T18:00Z"
   },
   {
    "id": "g08",
-   "away": "Chargers",
+   "away": "Bills",
    "home": "Dolphins",
-   "ko": "2026-12-27T18:00Z"
+   "ko": "2027-01-03T18:00Z"
   },
   {
    "id": "g09",
-   "away": "Cardinals",
-   "home": "Saints",
-   "ko": "2026-12-27T18:00Z"
+   "away": "Vikings",
+   "home": "Jets",
+   "ko": "2027-01-03T18:00Z"
   },
   {
    "id": "g10",
-   "away": "Patriots",
-   "home": "Jets",
-   "ko": "2026-12-27T18:00Z"
+   "away": "Rams",
+   "home": "Buccaneers",
+   "ko": "2027-01-03T18:00Z"
   },
   {
    "id": "g11",
-   "away": "Panthers",
-   "home": "Steelers",
-   "ko": "2026-12-27T18:00Z"
+   "away": "Seahawks",
+   "home": "Panthers",
+   "ko": "2027-01-03T18:00Z"
   },
   {
    "id": "g12",
-   "away": "Browns",
-   "home": "Ravens",
-   "ko": "2026-12-27T18:00Z"
+   "away": "Raiders",
+   "home": "Cardinals",
+   "ko": "2027-01-03T21:05Z"
   },
   {
    "id": "g13",
-   "away": "Titans",
-   "home": "Raiders",
-   "ko": "2026-12-27T21:05Z"
+   "away": "Lions",
+   "home": "Bears",
+   "ko": "2027-01-03T21:25Z"
   },
   {
    "id": "g14",
-   "away": "49ers",
-   "home": "Chiefs",
-   "ko": "2026-12-27T21:25Z"
+   "away": "Eagles",
+   "home": "49ers",
+   "ko": "2027-01-03T21:25Z"
   },
   {
    "id": "g15",
-   "away": "Jaguars",
-   "home": "Cowboys",
-   "ko": "2026-12-28T01:20Z"
+   "away": "Broncos",
+   "home": "Patriots",
+   "ko": "2027-01-04T01:20Z"
   },
   {
    "id": "g16",
-   "away": "Giants",
-   "home": "Lions",
-   "ko": "2026-12-29T01:15Z"
+   "away": "Texans",
+   "home": "Packers",
+   "ko": "2027-01-05T01:15Z"
   }
  ]
 }
